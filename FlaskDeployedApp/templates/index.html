@@ -1,0 +1,78 @@
+<html>
+{% extends 'base.html' %}
+{% block pagetitle %}
+AI Engine
+{% endblock pagetitle %}
+
+{% block body %}
+<div>
+    <div class="container">
+        <!-- For demo purpose -->
+        <div class="row mb-5 text-center text-white">
+            <div class="col-lg-10 mx-auto">
+                <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: rgb(4, 54, 4);"><b>🍀Convolutional Neural Network🍀</b></h1>
+                <p class="lead" style="font-weight: 500;color: black;">Let Convolutional Neural Network Will Help You To Classify Image</p>
+            </div>
+        </div>
+        <!-- End -->
+        <div class="row ">
+            <div class="col mx-auto">
+                <div class="p-5 bg-white shadow rounded-lg" style="height: 95%;">
+
+                    <h5><b>Why is it necessary to classify Image?</b></h5>
+                    <p>The proposed system enhances Cardiovascular Disease classification using deep learning techniques, specifically CNN Sequential Model and VGG19. Unlike traditional machine learning approaches, these deep learning models can automatically extract meaningful features from thermal images without requiring manual feature selection. The CNN Sequential Model consists of multiple convolutional layers that detect patterns, edges, and temperature variations in thermal images, leading to better classification of CVD Absent and CVD Present cases. VGG19, a deep convolutional neural network with 19 layers, further improves accuracy by leveraging its deep architecture to capture intricate details in thermal images.<br/><br/>
+                    </p>
+                </div>
+            </div>
+            <div class="col mx-auto">
+                <div class="p-5 bg-white shadow rounded-lg" style="height: 95%;"><img
+                        src="https://www.pngjoy.com/pngl/250/4840262_plants-png-indoors-tropical-plant-png-hd-png.png "
+                        height="300" alt="" width="200" class="d-block mx-auto mb-4 rounded-pill">
+
+                    <!-- Default bootstrap file upload-->
+
+                    <form action="/submit" method="POST" enctype="multipart/form-data">
+                        <div class="custom-file overflow-hidden mb-4">
+                            <input type="file" id="actual-btn" hidden name="image" />
+                            <label for="actual-btn">Choose File</label>
+                            <span id="file-chosen">No file chosen</span>
+                        </div>
+
+                        <!-- End -->
+
+                        <h6 class="text-center mb-4 text-muted">
+                            Simply upload your image and then see the magic of AI.
+                        </h6>
+
+                        <!-- Custom bootstrap upload file-->
+                        <center>
+                            <a class="mx-2"><button type="submit" class="btn btn-outline-success">Submit</button></a>
+                        </center>
+                    </form>
+                    <!-- End -->
+
+                </div>
+            </div>
+            <div class="col mx-auto">
+                <div class="p-5 bg-white shadow rounded-lg" style="height: 95%;">
+                    <h5><b>By utilizing these deep learning models, the proposed system achieves higher accuracy, improved feature extraction, and better generalization to unseen data. The CNN and VGG19 models are trained using a large dataset of thermographic CVD images, ensuring robust performance. The system also integrates techniques like data augmentation and dropout layers to prevent overfitting and improve reliability. This approach makes Cardiovascular Disease Detection using thermal imaging more efficient, accurate, and automated compared to traditional machine learning techniques.</b></h5>
+                   
+                    <a target="_blank" href="https://www.thespruce.com/prevent-plant-diseases-in-your-garden-2539511"
+                        class="mx-2"><button type="button" class="btn btn-outline-success">More info</button></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const actualBtn = document.getElementById('actual-btn');
+
+    const fileChosen = document.getElementById('file-chosen');
+
+    actualBtn.addEventListener('change', function () {
+        fileChosen.textContent = this.files[0].name
+    })
+</script>
+
+{% endblock body %}
